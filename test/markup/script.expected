@@ -1,0 +1,59 @@
+<span class="hljs-keyword">import</span> models.<span class="hljs-property">Shape</span>;
+
+<span class="hljs-comment">/**
+ * A circle.
+ * <span class="hljs-doctag">@radius.hint</span> The radius
+ */</span>
+<span class="hljs-keyword">final</span> <span class="hljs-keyword">component</span> <span class="hljs-attr">extends</span>=<span class="hljs-string">&quot;Shape&quot;</span> <span class="hljs-attr">implements</span>=<span class="hljs-string">&quot;IDrawable&quot;</span> <span class="hljs-attr">accessors</span>=true {
+
+    <span class="hljs-keyword">property</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;radius&quot;</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;numeric&quot;</span> <span class="hljs-attr">default</span>=1;
+    <span class="hljs-keyword">property</span> <span class="hljs-type">numeric</span> diameter;
+
+    <span class="hljs-keyword">static</span> {
+        PI_ISH = <span class="hljs-number">3.14</span>;
+    }
+
+    <span class="hljs-keyword">public</span> <span class="hljs-type">numeric</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">area</span>() {
+        <span class="hljs-keyword">var</span> r = <span class="hljs-variable language_">variables</span>.<span class="hljs-property">radius</span>;
+        <span class="hljs-keyword">if</span>(r <span class="hljs-keyword">lt</span> <span class="hljs-number">0</span>) {
+            <span class="hljs-keyword">throw</span>(message=<span class="hljs-string">&quot;Negative radius&quot;</span>, type=<span class="hljs-string">&quot;ShapeError&quot;</span>);
+        } <span class="hljs-keyword">elseif</span> (r <span class="hljs-keyword">eq</span> <span class="hljs-number">0</span> <span class="hljs-keyword">or</span> <span class="hljs-keyword">not</span> <span class="hljs-built_in">isNumeric</span>(r)) {
+            <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+        }
+        <span class="hljs-keyword">return</span> <span class="hljs-built_in">pi</span>() * r ^ <span class="hljs-number">2</span>;
+    }
+
+    <span class="hljs-keyword">private</span> <span class="hljs-type">string</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">describe</span>( <span class="hljs-keyword">required</span> <span class="hljs-type">string</span> name, <span class="hljs-type">boolean</span> loud=<span class="hljs-literal">false</span> ) {
+        <span class="hljs-variable language_">local</span>.<span class="hljs-property">text</span> = <span class="hljs-string">&quot;<span class="hljs-subst">#<span class="hljs-variable language_">arguments</span>.<span class="hljs-property">name</span>#</span> has radius <span class="hljs-subst">#<span class="hljs-variable language_">variables</span>.<span class="hljs-property">radius</span>#</span>&quot;</span>;
+        <span class="hljs-keyword">if</span> (<span class="hljs-variable language_">local</span>.<span class="hljs-property">text</span> <span class="hljs-keyword">does not contain</span> <span class="hljs-string">&quot;circle&quot;</span> &amp;&amp; a&lt;b) {
+            <span class="hljs-variable language_">local</span>.<span class="hljs-property">text</span> &amp;= <span class="hljs-string">&#x27; (a circle)&#x27;</span>;
+        }
+        <span class="hljs-keyword">return</span> loud ? <span class="hljs-built_in">uCase</span>(<span class="hljs-variable language_">local</span>.<span class="hljs-property">text</span>) : <span class="hljs-variable language_">local</span>.<span class="hljs-property">text</span>;
+    }
+
+    <span class="hljs-keyword">function</span> <span class="hljs-title function_">loop</span>() {
+        <span class="hljs-keyword">for</span> (<span class="hljs-keyword">var</span> i = <span class="hljs-number">1</span>; i &lt;= <span class="hljs-number">10</span>; i++) {
+            <span class="hljs-keyword">continue</span>;
+        }
+        <span class="hljs-keyword">while</span> (<span class="hljs-literal">true</span>) { <span class="hljs-keyword">break</span>; }
+        <span class="hljs-keyword">do</span> { x++; } <span class="hljs-keyword">while</span> (x &lt; <span class="hljs-number">3</span>);
+        <span class="hljs-keyword">switch</span> (x) {
+            <span class="hljs-keyword">case</span> <span class="hljs-number">1</span>:
+                <span class="hljs-keyword">break</span>;
+            <span class="hljs-keyword">default</span>:
+                x = <span class="hljs-literal">null</span>;
+        }
+        <span class="hljs-keyword">try</span> {
+            obj = <span class="hljs-keyword">new</span> <span class="hljs-title class_">models.Thing</span>(<span class="hljs-number">1</span>, <span class="hljs-number">2</span>);
+        } <span class="hljs-keyword">catch</span> (<span class="hljs-type">any</span> e) {
+            <span class="hljs-keyword">rethrow</span>;
+        } <span class="hljs-keyword">finally</span> {
+            <span class="hljs-built_in">writeOutput</span>(<span class="hljs-string">&quot;done&quot;</span>);
+        }
+        <span class="hljs-keyword">lock</span> name=<span class="hljs-string">&quot;counter&quot;</span> type=<span class="hljs-string">&quot;exclusive&quot;</span> timeout=<span class="hljs-number">5</span> {
+            counter++;
+        }
+        <span class="hljs-keyword">var</span> add = (a, b) =&gt; a + b;
+        <span class="hljs-keyword">return</span> [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>].<span class="hljs-title function_ invoke__">map</span>(<span class="hljs-keyword">function</span> (n) { <span class="hljs-keyword">return</span> n * <span class="hljs-number">2</span>; });
+    }
+}

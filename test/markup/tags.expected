@@ -1,0 +1,29 @@
+<span class="hljs-comment">&lt;!--- A page in tag syntax ---&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">cfcomponent</span> <span class="hljs-attr">displayname</span>=<span class="hljs-string">&quot;Greeter&quot;</span> <span class="hljs-attr">output</span>=<span class="hljs-string">&quot;false&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">cfproperty</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;greeting&quot;</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;string&quot;</span> <span class="hljs-attr">default</span>=<span class="hljs-string">&quot;Hello&quot;</span>&gt;</span>
+
+    <span class="hljs-tag">&lt;<span class="hljs-name">cffunction</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;greet&quot;</span> <span class="hljs-attr">access</span>=<span class="hljs-string">&quot;public&quot;</span> <span class="hljs-attr">returntype</span>=<span class="hljs-string">&quot;string&quot;</span> <span class="hljs-attr">output</span>=<span class="hljs-string">&quot;false&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">cfargument</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;name&quot;</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;string&quot;</span> <span class="hljs-attr">required</span>=<span class="hljs-string">&quot;true&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">cfset</span> <span class="hljs-keyword">var</span> message = <span class="hljs-string">&quot;<span class="hljs-subst">#<span class="hljs-variable language_">variables</span>.<span class="hljs-property">greeting</span>#</span>, <span class="hljs-subst">#<span class="hljs-variable language_">arguments</span>.<span class="hljs-property">name</span>#</span>!&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">cfif</span> <span class="hljs-built_in">len</span>(<span class="hljs-variable language_">arguments</span>.<span class="hljs-property">name</span>) <span class="hljs-keyword">gt</span> <span class="hljs-number">10</span> <span class="hljs-keyword">and</span> <span class="hljs-keyword">not</span> <span class="hljs-built_in">isNumeric</span>(<span class="hljs-variable language_">arguments</span>.<span class="hljs-property">name</span>)&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">cfset</span> message = <span class="hljs-built_in">left</span>(message, <span class="hljs-number">10</span>)&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">cfelseif</span> <span class="hljs-variable language_">arguments</span>.<span class="hljs-property">name</span> <span class="hljs-keyword">eq</span> <span class="hljs-string">&quot;&quot;</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">cfreturn</span> <span class="hljs-string">&quot;Hello&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">cfif</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">cfreturn</span> message&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">cffunction</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">cfcomponent</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">cfoutput</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;note&quot;</span>&gt;</span>Hello <span class="hljs-subst">#name#</span>, you owe <span class="hljs-char escape_">##</span> <span class="hljs-subst">#<span class="hljs-built_in">dollarFormat</span>(total)#</span><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">cfoutput</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Issue #5 is plain text here, and don&#x27;t is fine.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">cfloop</span> <span class="hljs-attr">from</span>=<span class="hljs-string">&quot;1&quot;</span> <span class="hljs-attr">to</span>=<span class="hljs-string">&quot;<span class="hljs-subst">#count#</span>&quot;</span> <span class="hljs-attr">index</span>=<span class="hljs-string">&quot;i&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">cfoutput</span>&gt;</span><span class="hljs-subst">#i#</span><span class="hljs-tag">&lt;/<span class="hljs-name">cfoutput</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">cfloop</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">cfscript</span>&gt;</span>
+    x = <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">if</span> (x &lt; <span class="hljs-number">2</span>) { <span class="hljs-built_in">writeOutput</span>(<span class="hljs-string">&quot;small&quot;</span>); }
+<span class="hljs-tag">&lt;/<span class="hljs-name">cfscript</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">br</span>/&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">cfabort</span>&gt;</span>

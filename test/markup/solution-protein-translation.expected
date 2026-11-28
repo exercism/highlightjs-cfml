@@ -1,0 +1,59 @@
+<span class="hljs-comment">/**
+* Here is an example solution for the ProteinTranslation exercise
+*/</span>
+<span class="hljs-keyword">component</span> {
+
+	codonMappings = {
+		<span class="hljs-string">&quot;AUG&quot;</span>: <span class="hljs-string">&quot;Methionine&quot;</span>,
+		<span class="hljs-string">&quot;UUU&quot;</span>: <span class="hljs-string">&quot;Phenylalanine&quot;</span>,
+		<span class="hljs-string">&quot;UUC&quot;</span>: <span class="hljs-string">&quot;Phenylalanine&quot;</span>,
+		<span class="hljs-string">&quot;UUA&quot;</span>: <span class="hljs-string">&quot;Leucine&quot;</span>,
+		<span class="hljs-string">&quot;UUG&quot;</span>: <span class="hljs-string">&quot;Leucine&quot;</span>,
+		<span class="hljs-string">&quot;UCU&quot;</span>: <span class="hljs-string">&quot;Serine&quot;</span>,
+		<span class="hljs-string">&quot;UCC&quot;</span>: <span class="hljs-string">&quot;Serine&quot;</span>,
+		<span class="hljs-string">&quot;UCA&quot;</span>: <span class="hljs-string">&quot;Serine&quot;</span>,
+		<span class="hljs-string">&quot;UCG&quot;</span>: <span class="hljs-string">&quot;Serine&quot;</span>,
+		<span class="hljs-string">&quot;UAU&quot;</span>: <span class="hljs-string">&quot;Tyrosine&quot;</span>,
+		<span class="hljs-string">&quot;UAC&quot;</span>: <span class="hljs-string">&quot;Tyrosine&quot;</span>,
+		<span class="hljs-string">&quot;UGU&quot;</span>: <span class="hljs-string">&quot;Cysteine&quot;</span>,
+		<span class="hljs-string">&quot;UGC&quot;</span>: <span class="hljs-string">&quot;Cysteine&quot;</span>,
+		<span class="hljs-string">&quot;UGG&quot;</span>: <span class="hljs-string">&quot;Tryptophan&quot;</span>,
+		<span class="hljs-string">&quot;UAA&quot;</span>: <span class="hljs-string">&quot;STOP&quot;</span>,
+		<span class="hljs-string">&quot;UAG&quot;</span>: <span class="hljs-string">&quot;STOP&quot;</span>,
+		<span class="hljs-string">&quot;UGA&quot;</span>: <span class="hljs-string">&quot;STOP&quot;</span>	
+	}
+
+	<span class="hljs-comment">/**
+	* <span class="hljs-doctag">@returns</span> 
+	*/</span>
+	<span class="hljs-keyword">function</span> <span class="hljs-title function_">proteins</span>( strand ) {
+		<span class="hljs-keyword">return</span> <span class="hljs-title function_ invoke__">translate</span>(strand, [])
+	}
+
+	<span class="hljs-keyword">function</span> <span class="hljs-title function_">translate</span>( strand, acc ) {
+		<span class="hljs-keyword">if</span> (<span class="hljs-built_in">Len</span>(strand) == <span class="hljs-number">0</span>) {
+			<span class="hljs-keyword">return</span> acc
+		}
+
+		<span class="hljs-keyword">if</span> (<span class="hljs-built_in">Len</span>(strand) &lt; <span class="hljs-number">3</span>) {
+			<span class="hljs-keyword">Throw</span>(message=<span class="hljs-string">&#x27;Invalid codon&#x27;</span>)
+		}
+
+
+		codon = <span class="hljs-built_in">Left</span>(strand, <span class="hljs-number">3</span>)
+		<span class="hljs-keyword">try</span> {
+		    protein = codonMappings.<span class="hljs-title function_ invoke__">find</span>(codon)
+        }
+        <span class="hljs-keyword">catch</span> (<span class="hljs-type">any</span> e) {
+            <span class="hljs-keyword">Throw</span>(message=<span class="hljs-string">&#x27;Invalid codon&#x27;</span>)
+        }
+        
+		<span class="hljs-keyword">if</span> (protein == <span class="hljs-string">&#x27;STOP&#x27;</span>) {
+			<span class="hljs-keyword">return</span> acc
+		}
+
+		<span class="hljs-built_in">ArrayAppend</span>(acc, protein)
+		<span class="hljs-keyword">return</span> <span class="hljs-title function_ invoke__">translate</span>(<span class="hljs-built_in">Mid</span>(strand, <span class="hljs-number">4</span>, <span class="hljs-built_in">Len</span>(strand) - <span class="hljs-number">3</span>), acc)
+	}
+
+}

@@ -1,0 +1,32 @@
+<span class="hljs-comment">/**
+* Here is an example solution for the NucleotideCount exercise
+*/</span>
+<span class="hljs-keyword">component</span> {
+
+	<span class="hljs-comment">/**
+	* <span class="hljs-doctag">@returns</span> 
+	*/</span>
+	<span class="hljs-keyword">function</span> <span class="hljs-title function_">nucleotideCounts</span>( strand ) {
+		a = <span class="hljs-number">0</span>
+		c = <span class="hljs-number">0</span>
+		g = <span class="hljs-number">0</span>
+		t = <span class="hljs-number">0</span>
+		<span class="hljs-built_in">cfloop</span>(index=<span class="hljs-string">&quot;i&quot;</span> from=<span class="hljs-string">&quot;1&quot;</span> to=<span class="hljs-string">&quot;<span class="hljs-subst">#<span class="hljs-built_in">len</span>(strand)#</span>&quot;</span>) {
+			char = strand[i]
+			<span class="hljs-keyword">if</span> (char == <span class="hljs-string">&quot;a&quot;</span>) {
+				a += <span class="hljs-number">1</span>
+			} <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (char == <span class="hljs-string">&quot;c&quot;</span>) {
+				c += <span class="hljs-number">1</span>
+			} <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (char == <span class="hljs-string">&quot;g&quot;</span>) {
+				g += <span class="hljs-number">1</span>
+			} <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (char == <span class="hljs-string">&quot;t&quot;</span>) {
+				t += <span class="hljs-number">1</span>
+			} <span class="hljs-keyword">else</span> {
+				<span class="hljs-keyword">Throw</span>(message=<span class="hljs-string">&#x27;Invalid nucleotide in strand&#x27;</span>)
+			}
+		}
+
+		<span class="hljs-keyword">return</span>  {<span class="hljs-string">&quot;A&quot;</span>:a,<span class="hljs-string">&quot;C&quot;</span>:c,<span class="hljs-string">&quot;G&quot;</span>:g,<span class="hljs-string">&quot;T&quot;</span>:t}
+	}
+
+}

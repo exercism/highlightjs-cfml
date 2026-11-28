@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CFML playground</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  </head>
+  <body>
+    <pre><code class="language-cfml">import models.Shape;
+
+/**
+ * A circle.
+ * @radius.hint The radius
+ */
+final component extends="Shape" implements="IDrawable" accessors=true {
+
+    property name="radius" type="numeric" default=1;
+    property numeric diameter;
+
+    static {
+        PI_ISH = 3.14;
+    }
+
+    public numeric function area() {
+        var r = variables.radius;
+        if(r lt 0) {
+            throw(message="Negative radius", type="ShapeError");
+        } elseif (r eq 0 or not isNumeric(r)) {
+            return 0;
+        }
+        return pi() * r ^ 2;
+    }
+
+    private string function describe( required string name, boolean loud=false ) {
+        local.text = "#arguments.name# has radius #variables.radius#";
+        if (local.text does not contain "circle" &amp;&amp; a&lt;b) {
+            local.text &amp;= ' (a circle)';
+        }
+        return loud ? uCase(local.text) : local.text;
+    }
+
+    function loop() {
+        for (var i = 1; i &lt;= 10; i++) {
+            continue;
+        }
+        while (true) { break; }
+        do { x++; } while (x &lt; 3);
+        switch (x) {
+            case 1:
+                break;
+            default:
+                x = null;
+        }
+        try {
+            obj = new models.Thing(1, 2);
+        } catch (any e) {
+            rethrow;
+        } finally {
+            writeOutput("done");
+        }
+        lock name="counter" type="exclusive" timeout=5 {
+            counter++;
+        }
+        var add = (a, b) =&gt; a + b;
+        return [1, 2].map(function (n) { return n * 2; });
+    }
+}
+</code></pre>
+    <pre><code class="language-cfml">&lt;!--- A page in tag syntax ---&gt;
+&lt;cfcomponent displayname="Greeter" output="false"&gt;
+    &lt;cfproperty name="greeting" type="string" default="Hello"&gt;
+
+    &lt;cffunction name="greet" access="public" returntype="string" output="false"&gt;
+        &lt;cfargument name="name" type="string" required="true"&gt;
+        &lt;cfset var message = "#variables.greeting#, #arguments.name#!"&gt;
+        &lt;cfif len(arguments.name) gt 10 and not isNumeric(arguments.name)&gt;
+            &lt;cfset message = left(message, 10)&gt;
+        &lt;cfelseif arguments.name eq ""&gt;
+            &lt;cfreturn "Hello"&gt;
+        &lt;/cfif&gt;
+        &lt;cfreturn message&gt;
+    &lt;/cffunction&gt;
+&lt;/cfcomponent&gt;
+
+&lt;cfoutput&gt;
+    &lt;p class="note"&gt;Hello #name#, you owe ## #dollarFormat(total)#&lt;/p&gt;
+&lt;/cfoutput&gt;
+&lt;p&gt;Issue #5 is plain text here, and don't is fine.&lt;/p&gt;
+&lt;cfloop from="1" to="#count#" index="i"&gt;
+    &lt;cfoutput&gt;#i#&lt;/cfoutput&gt;
+&lt;/cfloop&gt;
+&lt;cfscript&gt;
+    x = 1;
+    if (x &lt; 2) { writeOutput("small"); }
+&lt;/cfscript&gt;
+&lt;br/&gt;
+&lt;cfabort&gt;
+</code></pre>
+    <script type="module">
+      import hljsDefineCfml from "./src/cfml.ts";
+      hljs.registerLanguage("cfml", hljsDefineCfml);
+      hljs.highlightAll();
+    </script>
+  </body>
+</html>

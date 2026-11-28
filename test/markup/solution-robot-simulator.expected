@@ -1,0 +1,48 @@
+<span class="hljs-comment">/**
+* Here is an example solution for the RobotSimulator exercise
+*/</span>
+<span class="hljs-keyword">component</span> <span class="hljs-attr">accessors</span>=<span class="hljs-string">&quot;true&quot;</span> {
+
+	<span class="hljs-keyword">property</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;x&quot;</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;numeric&quot;</span>;
+
+	<span class="hljs-keyword">property</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;y&quot;</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;numeric&quot;</span>;
+
+	<span class="hljs-keyword">property</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;direction&quot;</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;string&quot;</span>;
+
+	allowed_directions = [<span class="hljs-string">&#x27;north&#x27;</span>, <span class="hljs-string">&#x27;east&#x27;</span>, <span class="hljs-string">&#x27;south&#x27;</span>, <span class="hljs-string">&#x27;west&#x27;</span>];
+
+
+	<span class="hljs-keyword">function</span> <span class="hljs-title function_">init</span>( <span class="hljs-keyword">required</span> x, <span class="hljs-keyword">required</span> y, <span class="hljs-keyword">required</span> direction ){
+		<span class="hljs-variable language_">variables</span>.<span class="hljs-property">x</span> = <span class="hljs-variable language_">arguments</span>.<span class="hljs-property">x</span>;
+		<span class="hljs-variable language_">variables</span>.<span class="hljs-property">y</span> = <span class="hljs-variable language_">arguments</span>.<span class="hljs-property">y</span>;
+		<span class="hljs-variable language_">variables</span>.<span class="hljs-property">direction</span> = <span class="hljs-variable language_">arguments</span>.<span class="hljs-property">direction</span>;
+
+		<span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>;
+    }
+
+	<span class="hljs-keyword">function</span> <span class="hljs-title function_">move</span>( commands ){
+		<span class="hljs-keyword">for</span> (<span class="hljs-keyword">var</span> i = <span class="hljs-number">1</span>; i &lt;= <span class="hljs-built_in">len</span>(commands); i++) {
+			<span class="hljs-keyword">var</span> command = <span class="hljs-built_in">mid</span>(commands, i, <span class="hljs-number">1</span>);
+			<span class="hljs-keyword">if</span> (command == <span class="hljs-string">&quot;L&quot;</span>) {
+				<span class="hljs-keyword">var</span> j = <span class="hljs-built_in">arrayFind</span>(allowed_directions, direction);
+				j = (j + <span class="hljs-number">2</span>) % <span class="hljs-built_in">arrayLen</span>(allowed_directions) + <span class="hljs-number">1</span>;
+				direction = allowed_directions[j];
+			} <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (command == <span class="hljs-string">&quot;R&quot;</span>) {
+				<span class="hljs-keyword">var</span> j = <span class="hljs-built_in">arrayFind</span>(allowed_directions, direction);
+				j = j % <span class="hljs-built_in">arrayLen</span>(allowed_directions) + <span class="hljs-number">1</span>;
+				direction = allowed_directions[j];
+			} <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (command == <span class="hljs-string">&quot;A&quot;</span>) {
+				<span class="hljs-keyword">if</span> (direction == <span class="hljs-string">&#x27;north&#x27;</span>){
+					y += <span class="hljs-number">1</span>;
+				} <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (direction == <span class="hljs-string">&#x27;east&#x27;</span>){
+					x += <span class="hljs-number">1</span>;
+				} <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (direction == <span class="hljs-string">&#x27;south&#x27;</span>){
+					y -= <span class="hljs-number">1</span>;
+				} <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (direction == <span class="hljs-string">&#x27;west&#x27;</span>){
+					x -= <span class="hljs-number">1</span>;
+				}
+			}
+		}
+	}
+
+}

@@ -1,0 +1,11 @@
+a = <span class="hljs-number">0</span>;
+b = <span class="hljs-number">42</span>;
+c = -<span class="hljs-number">17</span>;
+d = <span class="hljs-number">3.14</span>;
+e = <span class="hljs-number">.5</span>;
+f = <span class="hljs-number">1.5e10</span>;
+g = <span class="hljs-number">2E-3</span>;
+h = <span class="hljs-number">0xFF</span>;
+i = <span class="hljs-number">10</span> \ <span class="hljs-number">3</span>;
+j = <span class="hljs-number">10</span> <span class="hljs-keyword">mod</span> <span class="hljs-number">3</span>;
+k = <span class="hljs-number">2</span> ^ <span class="hljs-number">8</span>;

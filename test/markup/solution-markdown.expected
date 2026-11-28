@@ -1,0 +1,204 @@
+<span class="hljs-comment">/**
+* Here is an example solution for the Markdown exercise
+*/</span>
+<span class="hljs-keyword">component</span> {
+
+	<span class="hljs-comment">/**
+	* Parse markdown
+	* 
+	* <span class="hljs-doctag">@markdown.hint</span> markdown to parse
+	*/</span>
+	<span class="hljs-keyword">public</span> <span class="hljs-type">string</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">parse</span>(<span class="hljs-keyword">required</span> <span class="hljs-type">string</span> markdown) {
+		
+		<span class="hljs-keyword">var</span> lines = <span class="hljs-built_in">listToArray</span>( <span class="hljs-variable language_">arguments</span>.<span class="hljs-property">markdown</span>, <span class="hljs-built_in">chr</span>( <span class="hljs-number">10</span> ) );
+		<span class="hljs-keyword">var</span> output = [];
+		<span class="hljs-keyword">var</span> isInList = <span class="hljs-literal">false</span>;
+
+		<span class="hljs-keyword">for</span> (<span class="hljs-keyword">var</span> line <span class="hljs-keyword">in</span> lines) {
+			line = <span class="hljs-title function_ invoke__">parseHeader</span>(line);
+			line = <span class="hljs-title function_ invoke__">parseBold</span>( line );
+			line = <span class="hljs-title function_ invoke__">parseItalic</span>( line );
+
+			line = <span class="hljs-title function_ invoke__">parseList</span>( line, isInList );
+			<span class="hljs-comment">/* We are in a list if the line contains a list item and not the unordered list closing tag */</span>
+			isInList = ( <span class="hljs-built_in">reFindNoCase</span>(<span class="hljs-string">&quot;&lt;li&gt;&quot;</span>, line ) &amp;&amp; !<span class="hljs-built_in">reFindNoCase</span>(<span class="hljs-string">&quot;&lt;/ul&gt;&quot;</span>, line ) );
+
+			line = <span class="hljs-title function_ invoke__">parseParagraph</span>( line );
+			output.<span class="hljs-title function_ invoke__">append</span>( line );
+		}
+
+		<span class="hljs-comment">/* Just in case the last line was a list item  */</span>
+		<span class="hljs-keyword">if</span> ( isInList ) {
+			output.<span class="hljs-title function_ invoke__">append</span>( <span class="hljs-string">&quot;&lt;/ul&gt;&quot;</span> );
+		}
+
+		<span class="hljs-keyword">var</span> html = <span class="hljs-built_in">arrayToList</span>( output, <span class="hljs-string">&quot;&quot;</span> );
+		<span class="hljs-keyword">return</span> html;
+
+	}	
+
+	<span class="hljs-comment">/**
+	*
+	* Parse  html headers from markdown text
+	*
+	* <span class="hljs-doctag">@markdown.hint</span> Markdown text to parse
+	*
+	*/</span>
+	<span class="hljs-keyword">private</span> <span class="hljs-type">string</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">parseHeader</span>( <span class="hljs-keyword">required</span> <span class="hljs-type">string</span> markdown ) {
+		<span class="hljs-comment">/* Get the header number */</span>
+		<span class="hljs-keyword">var</span> headerNumber = <span class="hljs-built_in">reMatchNoCase</span>( <span class="hljs-string">&quot;^[<span class="hljs-char escape_">##</span>]+&quot;</span>, <span class="hljs-variable language_">arguments</span>.<span class="hljs-property">markdown</span>).<span class="hljs-title function_ invoke__">len</span>() ?  <span class="hljs-built_in">reMatchNoCase</span>( <span class="hljs-string">&quot;^[<span class="hljs-char escape_">##</span>]+&quot;</span>, <span class="hljs-variable language_">arguments</span>.<span class="hljs-property">markdown</span>)[<span class="hljs-number">1</span>].<span class="hljs-title function_ invoke__">len</span>() : <span class="hljs-number">0</span>;
+		
+		<span class="hljs-keyword">if</span> (headerNumber) {
+			<span class="hljs-keyword">var</span> pattern = <span class="hljs-string">&quot;^[<span class="hljs-char escape_">##</span>]+ (.*)&quot;</span>;
+			<span class="hljs-keyword">var</span> replacement = <span class="hljs-string">&quot;&lt;h<span class="hljs-subst">#headerNumber#</span>&gt;\1&lt;/h<span class="hljs-subst">#headerNumber#</span>&gt;&quot;</span>;
+
+			<span class="hljs-keyword">var</span> output = <span class="hljs-built_in">reReplaceNoCase</span>( <span class="hljs-variable language_">arguments</span>.<span class="hljs-property">markdown</span>, pattern, replacement);
+		}
+		<span class="hljs-keyword">else</span> {
+			<span class="hljs-keyword">var</span> output = <span class="hljs-variable language_">arguments</span>.<span class="hljs-property">markdown</span>;
+		}	
+		
+		<span class="hljs-keyword">return</span> output;
+	}
+
+	<span class="hljs-comment">/**
+	*
+	* Parse a list
+	*
+	* <span class="hljs-doctag">@markdown.hint</span> Markdown text to parse
+	* <span class="hljs-doctag">@isInList.hint</span> Flag to indicate if currently parsing a list or not
+	*
+	*/</span>
+	<span class="hljs-keyword">private</span> <span class="hljs-type">string</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">parseList</span>( 
+		<span class="hljs-keyword">required</span> <span class="hljs-type">string</span> markdown, 
+		<span class="hljs-keyword">required</span> <span class="hljs-type">boolean</span> isInList 
+	) {
+
+		<span class="hljs-keyword">var</span> output = <span class="hljs-variable language_">arguments</span>.<span class="hljs-property">markdown</span>;
+
+		<span class="hljs-keyword">if</span> ( <span class="hljs-title function_ invoke__">isListItem</span>( <span class="hljs-variable language_">arguments</span>.<span class="hljs-property">markdown</span> ) ) {
+			<span class="hljs-keyword">if</span> ( !<span class="hljs-variable language_">arguments</span>.<span class="hljs-property">isInList</span> ) {
+				output = <span class="hljs-string">&quot;&lt;ul&gt;&quot;</span> &amp; <span class="hljs-title function_ invoke__">parseListItem</span>( output );
+			}
+			<span class="hljs-keyword">else</span> {
+				output = <span class="hljs-title function_ invoke__">parseListItem</span>( output );
+			}
+		}
+		<span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> ( <span class="hljs-variable language_">arguments</span>.<span class="hljs-property">isInList</span> ) {
+			output = <span class="hljs-string">&quot;&lt;/ul&gt;&quot;</span> &amp; output;
+		}
+		
+		<span class="hljs-keyword">return</span> output;
+	}
+	
+
+	<span class="hljs-comment">/**
+	*
+	* Parse a paragraph
+	*
+	* <span class="hljs-doctag">@markdown.hint</span> Markdown text to parse
+	*
+	*/</span>
+	<span class="hljs-keyword">private</span> <span class="hljs-type">string</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">parseParagraph</span>( <span class="hljs-keyword">required</span> <span class="hljs-type">string</span> markdown ) {
+
+		<span class="hljs-keyword">if</span> ( !<span class="hljs-built_in">reMatchNoCase</span>( <span class="hljs-string">&quot;&lt;h|&lt;ul|&lt;p|&lt;li&quot;</span>, <span class="hljs-variable language_">arguments</span>.<span class="hljs-property">markdown</span> ).<span class="hljs-title function_ invoke__">len</span>() ) {
+			<span class="hljs-keyword">var</span> output = <span class="hljs-string">&quot;&lt;p&gt;<span class="hljs-subst">#<span class="hljs-variable language_">arguments</span>.<span class="hljs-property">markdown</span>#</span>&lt;/p&gt;&quot;</span>;
+		}
+		<span class="hljs-keyword">else</span> {
+			<span class="hljs-keyword">var</span> output = <span class="hljs-variable language_">arguments</span>.<span class="hljs-property">markdown</span>;
+		}
+
+		<span class="hljs-keyword">return</span> output;
+	}
+
+	<span class="hljs-comment">/**
+	*
+	* Wrap a list with &lt;ul&gt; tags
+	*
+	* <span class="hljs-doctag">@markdown.hint</span> Markdown text to parse
+	*
+	*/</span>
+	<span class="hljs-keyword">private</span> <span class="hljs-type">string</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">wrapList</span>( <span class="hljs-keyword">required</span> <span class="hljs-type">string</span> markdown ) {
+		<span class="hljs-keyword">return</span> <span class="hljs-string">&quot;&lt;ul&gt;<span class="hljs-subst">#<span class="hljs-variable language_">arguments</span>.<span class="hljs-property">markdown</span>#</span>&lt;/ul&gt;&quot;</span>;
+	}
+
+	<span class="hljs-comment">/**
+	*
+	* Check if markdown is a list item
+	*
+	* <span class="hljs-doctag">@markdown.hint</span> Markdown text to parse
+	*
+	*/</span>
+	<span class="hljs-keyword">public</span> <span class="hljs-type">boolean</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">isListItem</span>( <span class="hljs-keyword">required</span> <span class="hljs-type">string</span> markdown ) {
+		<span class="hljs-comment">/* Use regex to determine if markdown is list item */</span>
+		<span class="hljs-keyword">return</span> ( <span class="hljs-built_in">reFindNoCase</span>( <span class="hljs-string">&quot;\* (.*)&quot;</span>,<span class="hljs-variable language_">arguments</span>.<span class="hljs-property">markdown</span> ) &gt; <span class="hljs-number">0</span> );
+	}
+	
+
+	<span class="hljs-comment">/**
+	*
+	* Parse a list item
+	*
+	* <span class="hljs-doctag">@markdown.hint</span> Markdown text to parse
+	*
+	*/</span>
+	<span class="hljs-keyword">private</span> <span class="hljs-type">string</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">parseListItem</span>( <span class="hljs-keyword">required</span> <span class="hljs-type">string</span> markdown  ) {
+
+		<span class="hljs-keyword">var</span> pattern = <span class="hljs-string">&quot;\* (.*)&quot;</span>;
+		<span class="hljs-keyword">var</span> replacement = <span class="hljs-string">&quot;&lt;li&gt;\1&lt;/li&gt;&quot;</span>;
+		<span class="hljs-keyword">var</span> output = <span class="hljs-built_in">reReplaceNoCase</span>( <span class="hljs-variable language_">arguments</span>.<span class="hljs-property">markdown</span>, pattern, replacement );
+
+		<span class="hljs-comment">/* Add a p tag to item if no other tag is present */</span>
+		<span class="hljs-keyword">if</span> ( !<span class="hljs-built_in">reFindNoCase</span>(<span class="hljs-string">&quot;&lt;li&gt;&lt;&quot;</span>, output ) ) {
+			<span class="hljs-keyword">var</span> pattern = <span class="hljs-string">&quot;&lt;li&gt;(.*)&lt;/li&gt;&quot;</span>;
+			<span class="hljs-keyword">var</span> replacement = <span class="hljs-string">&quot;&lt;li&gt;\1&lt;/li&gt;&quot;</span>;
+			<span class="hljs-keyword">var</span> output = <span class="hljs-built_in">reReplaceNoCase</span>( output, pattern, replacement );
+		}
+
+		<span class="hljs-keyword">return</span> output;
+	}
+	
+
+	<span class="hljs-comment">/**
+	*
+	* Parse bold text from markdown
+	*
+	* <span class="hljs-doctag">@markdown.hint</span> Markdown text to parse
+	*
+	*/</span>
+	<span class="hljs-keyword">private</span> <span class="hljs-type">string</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">parseBold</span>( <span class="hljs-keyword">required</span> <span class="hljs-type">string</span> markdown ) {
+		<span class="hljs-keyword">return</span> <span class="hljs-title function_ invoke__">parseWithDelimiter</span>( <span class="hljs-variable language_">arguments</span>.<span class="hljs-property">markdown</span>, <span class="hljs-string">&quot;__&quot;</span>, <span class="hljs-string">&quot;strong&quot;</span> );
+	}
+
+	<span class="hljs-comment">/**
+	*
+	* Parse bold text from markdown
+	*
+	* <span class="hljs-doctag">@markdown.hint</span> Markdown text to parse
+	*
+	*/</span>
+	<span class="hljs-keyword">private</span> <span class="hljs-type">string</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">parseItalic</span>( <span class="hljs-keyword">required</span> <span class="hljs-type">string</span> markdown ) {
+		
+		<span class="hljs-keyword">return</span> <span class="hljs-title function_ invoke__">parseWithDelimiter</span>( <span class="hljs-variable language_">arguments</span>.<span class="hljs-property">markdown</span>, <span class="hljs-string">&quot;_&quot;</span>, <span class="hljs-string">&quot;em&quot;</span> );
+	}
+
+	<span class="hljs-comment">/**
+	*
+	* Utility function to replace markdown delimiter with their tag equivalent
+	*
+	* <span class="hljs-doctag">@markdown.hint</span> Markdown to parse
+	* <span class="hljs-doctag">@delimiter.hint</span> Markdown syntax to replace with tag i.e __
+	* <span class="hljs-doctag">@tag.hint</span> HTML tag to replace it with. i.e &lt;strong&gt;
+	*
+	*/</span>
+	<span class="hljs-keyword">public</span> <span class="hljs-type">any</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">parseWithDelimiter</span>( 
+		<span class="hljs-keyword">required</span> <span class="hljs-type">string</span> markdown, 
+		<span class="hljs-keyword">required</span> <span class="hljs-type">string</span> delimiter, 
+		<span class="hljs-keyword">required</span> <span class="hljs-type">string</span> tag 
+	) {
+		<span class="hljs-keyword">var</span> pattern = <span class="hljs-string">&quot;<span class="hljs-subst">#<span class="hljs-variable language_">arguments</span>.<span class="hljs-property">delimiter</span>#</span>(.*)<span class="hljs-subst">#<span class="hljs-variable language_">arguments</span>.<span class="hljs-property">delimiter</span>#</span>&quot;</span>;
+		<span class="hljs-keyword">var</span> replacement = <span class="hljs-string">&quot;&lt;<span class="hljs-subst">#<span class="hljs-variable language_">arguments</span>.<span class="hljs-property">tag</span>#</span>&gt;\1&lt;/<span class="hljs-subst">#<span class="hljs-variable language_">arguments</span>.<span class="hljs-property">tag</span>#</span>&gt;&quot;</span>;
+
+		<span class="hljs-keyword">return</span> <span class="hljs-built_in">reReplaceNoCase</span>( <span class="hljs-variable language_">arguments</span>.<span class="hljs-property">markdown</span>, pattern, replacement);
+	}
+}

@@ -1,0 +1,37 @@
+<span class="hljs-comment">&lt;!--- 
+
+This file will only be used if you want to start up a web server in this directory.  You can do so by running:
+
+$&gt; box
+CommandBox&gt; install
+CommandBox&gt; server start
+
+However, this is not necessary unless you really just want to use the HTML reporters on TestBox.  
+Ideally, you&#x27;ll skip the need for this file entirely and just run the tests directly frm the CLI like this:
+
+CommandBox&gt; task run TestRunner
+
+ ---&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">cfsetting</span> <span class="hljs-attr">showDebugOutput</span>=<span class="hljs-string">&quot;false&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">cfparam</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;url.reporter&quot;</span> 		<span class="hljs-attr">default</span>=<span class="hljs-string">&quot;simple&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">cfscript</span>&gt;</span>
+	<span class="hljs-comment">// get a list of all CFCs in this folder whose name looks like &quot;XXXTest.cfc&quot;</span>
+	<span class="hljs-comment">// And turn it into compnent path relative to the web root</span>
+	<span class="hljs-variable language_">url</span>.<span class="hljs-property">bundles</span> = <span class="hljs-built_in">directoryList</span>(
+			path=<span class="hljs-built_in">expandPath</span>( <span class="hljs-string">&#x27;/&#x27;</span> ),
+			filter=<span class="hljs-string">&#x27;*Test.cfc&#x27;</span> )
+		.<span class="hljs-title function_ invoke__">map</span>( <span class="hljs-keyword">function</span>( path ) {
+			<span class="hljs-keyword">return</span> path
+					.<span class="hljs-title function_ invoke__">replaceNoCase</span>( <span class="hljs-built_in">expandPath</span>( <span class="hljs-string">&#x27;/&#x27;</span> ), <span class="hljs-string">&#x27;&#x27;</span> )
+					.<span class="hljs-title function_ invoke__">left</span>( -<span class="hljs-number">4</span> )
+		} )
+		.<span class="hljs-title function_ invoke__">toList</span>();
+<span class="hljs-tag">&lt;/<span class="hljs-name">cfscript</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!--- Ensure TestBox ---&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">cfif</span> <span class="hljs-built_in">fileExists</span>( <span class="hljs-string">&quot;/testbox/system/runners/HTMLRunner.cfm&quot;</span> )&gt;</span>
+	<span class="hljs-comment">&lt;!--- Include the TestBox HTML Runner ---&gt;</span>
+	<span class="hljs-tag">&lt;<span class="hljs-name">cfinclude</span> <span class="hljs-attr">template</span>=<span class="hljs-string">&quot;/testbox/system/runners/HTMLRunner.cfm&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">cfelse</span>&gt;</span>
+	Oops, you don&#x27;t have TestBox installed yet! Please run <span class="hljs-tag">&lt;<span class="hljs-name">b</span>&gt;</span>box install<span class="hljs-tag">&lt;/<span class="hljs-name">b</span>&gt;</span> from the root of your excercise folder and refresh this page.	
+<span class="hljs-tag">&lt;/<span class="hljs-name">cfif</span>&gt;</span>

@@ -1,0 +1,10 @@
+<span class="hljs-comment">// A line comment</span>
+x = <span class="hljs-number">1</span>; <span class="hljs-comment">// A comment after code</span>
+<span class="hljs-comment">/* A block comment
+   over two lines */</span>
+<span class="hljs-comment">/**
+ * A doc comment
+ * <span class="hljs-doctag">@param</span> name The name
+ * <span class="hljs-doctag">@returns</span> A greeting
+ */</span>
+<span class="hljs-comment">&lt;!--- A tag comment <span class="hljs-comment">&lt;!--- nested ---&gt;</span> still a comment ---&gt;</span>

@@ -1,0 +1,11 @@
+a = "Hello, world!";
+b = 'Single quotes';
+c = "Say ""hi"" to me";
+d = 'I''m here';
+e = "Hash ## is a hash";
+f = "Total: #total# and #len(items)# items";
+g = "Nested #"inner #x# string"# here";
+h = 'Backslash \ is plain text';
+i = "Path C:\temp\";
+j = "";
+k = '';

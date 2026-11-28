@@ -1,0 +1,31 @@
+/**
+ * Tracks the scores in a game.
+ */
+component accessors="true" {
+
+    property name="scores" type="array";
+
+    public any function init() {
+        variables.scores = [];
+        return this;
+    }
+
+    public void function add( required numeric score ) {
+        if ( arguments.score lt 0 ) {
+            throw( message="Scores can't be negative", type="InvalidScore" );
+        }
+        arrayAppend( variables.scores, arguments.score );
+    }
+
+    public numeric function best() {
+        var top = 0;
+        for ( var score in variables.scores ) {
+            top = max( top, score );
+        }
+        return top;
+    }
+
+    public string function report() {
+        return "Best score: #best()# from #arrayLen( variables.scores )# games";
+    }
+}

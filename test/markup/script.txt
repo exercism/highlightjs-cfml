@@ -1,0 +1,59 @@
+import models.Shape;
+
+/**
+ * A circle.
+ * @radius.hint The radius
+ */
+final component extends="Shape" implements="IDrawable" accessors=true {
+
+    property name="radius" type="numeric" default=1;
+    property numeric diameter;
+
+    static {
+        PI_ISH = 3.14;
+    }
+
+    public numeric function area() {
+        var r = variables.radius;
+        if(r lt 0) {
+            throw(message="Negative radius", type="ShapeError");
+        } elseif (r eq 0 or not isNumeric(r)) {
+            return 0;
+        }
+        return pi() * r ^ 2;
+    }
+
+    private string function describe( required string name, boolean loud=false ) {
+        local.text = "#arguments.name# has radius #variables.radius#";
+        if (local.text does not contain "circle" && a<b) {
+            local.text &= ' (a circle)';
+        }
+        return loud ? uCase(local.text) : local.text;
+    }
+
+    function loop() {
+        for (var i = 1; i <= 10; i++) {
+            continue;
+        }
+        while (true) { break; }
+        do { x++; } while (x < 3);
+        switch (x) {
+            case 1:
+                break;
+            default:
+                x = null;
+        }
+        try {
+            obj = new models.Thing(1, 2);
+        } catch (any e) {
+            rethrow;
+        } finally {
+            writeOutput("done");
+        }
+        lock name="counter" type="exclusive" timeout=5 {
+            counter++;
+        }
+        var add = (a, b) => a + b;
+        return [1, 2].map(function (n) { return n * 2; });
+    }
+}

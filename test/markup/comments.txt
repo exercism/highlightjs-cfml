@@ -1,0 +1,10 @@
+// A line comment
+x = 1; // A comment after code
+/* A block comment
+   over two lines */
+/**
+ * A doc comment
+ * @param name The name
+ * @returns A greeting
+ */
+<!--- A tag comment <!--- nested ---> still a comment --->

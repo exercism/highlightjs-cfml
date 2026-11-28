@@ -1,0 +1,11 @@
+a = <span class="hljs-string">&quot;Hello, world!&quot;</span>;
+b = <span class="hljs-string">&#x27;Single quotes&#x27;</span>;
+c = <span class="hljs-string">&quot;Say <span class="hljs-char escape_">&quot;&quot;</span>hi<span class="hljs-char escape_">&quot;&quot;</span> to me&quot;</span>;
+d = <span class="hljs-string">&#x27;I<span class="hljs-char escape_">&#x27;&#x27;</span>m here&#x27;</span>;
+e = <span class="hljs-string">&quot;Hash <span class="hljs-char escape_">##</span> is a hash&quot;</span>;
+f = <span class="hljs-string">&quot;Total: <span class="hljs-subst">#total#</span> and <span class="hljs-subst">#<span class="hljs-built_in">len</span>(items)#</span> items&quot;</span>;
+g = <span class="hljs-string">&quot;Nested <span class="hljs-subst">#<span class="hljs-string">&quot;inner <span class="hljs-subst">#x#</span> string&quot;</span>#</span> here&quot;</span>;
+h = <span class="hljs-string">&#x27;Backslash \ is plain text&#x27;</span>;
+i = <span class="hljs-string">&quot;Path C:\temp\&quot;</span>;
+j = <span class="hljs-string">&quot;&quot;</span>;
+k = <span class="hljs-string">&#x27;&#x27;</span>;

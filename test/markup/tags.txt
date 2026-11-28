@@ -1,0 +1,29 @@
+<!--- A page in tag syntax --->
+<cfcomponent displayname="Greeter" output="false">
+    <cfproperty name="greeting" type="string" default="Hello">
+
+    <cffunction name="greet" access="public" returntype="string" output="false">
+        <cfargument name="name" type="string" required="true">
+        <cfset var message = "#variables.greeting#, #arguments.name#!">
+        <cfif len(arguments.name) gt 10 and not isNumeric(arguments.name)>
+            <cfset message = left(message, 10)>
+        <cfelseif arguments.name eq "">
+            <cfreturn "Hello">
+        </cfif>
+        <cfreturn message>
+    </cffunction>
+</cfcomponent>
+
+<cfoutput>
+    <p class="note">Hello #name#, you owe ## #dollarFormat(total)#</p>
+</cfoutput>
+<p>Issue #5 is plain text here, and don't is fine.</p>
+<cfloop from="1" to="#count#" index="i">
+    <cfoutput>#i#</cfoutput>
+</cfloop>
+<cfscript>
+    x = 1;
+    if (x < 2) { writeOutput("small"); }
+</cfscript>
+<br/>
+<cfabort>

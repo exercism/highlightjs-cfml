@@ -1,0 +1,22 @@
+<span class="hljs-comment">/**
+* Here is an example solution for the WordCount exercise
+*/</span>
+<span class="hljs-keyword">component</span> {
+		
+	<span class="hljs-keyword">function</span> <span class="hljs-title function_">countwords</span>( sentence ) {
+		<span class="hljs-keyword">return</span> sentence
+			<span class="hljs-comment">// Strip out chars we don&#x27;t care about</span>
+			.<span class="hljs-title function_ invoke__">reReplaceNoCase</span>( <span class="hljs-string">&#x27;[^a-z0-9<span class="hljs-char escape_">&#x27;&#x27;</span> ]&#x27;</span>, <span class="hljs-string">&#x27;&#x27;</span>, <span class="hljs-string">&#x27;all&#x27;</span> )
+			<span class="hljs-comment">// Break string into array</span>
+			.<span class="hljs-title function_ invoke__">listToArray</span>( <span class="hljs-string">&#x27; &#x27;</span> )
+			<span class="hljs-comment">// Reduce arary into struct of word counts</span>
+			.<span class="hljs-title function_ invoke__">reduce</span>( <span class="hljs-keyword">function</span>( wordStats, word ){
+				<span class="hljs-comment">// Clean quoted words</span>
+				word = word.<span class="hljs-title function_ invoke__">reReplaceNocase</span>( <span class="hljs-string">&quot;^&#x27;(.*)&#x27;$&quot;</span>, <span class="hljs-string">&quot;\1&quot;</span> );
+				<span class="hljs-comment">// Aggregate word counts</span>
+				wordStats[ word ] = ( wordStats[ word ] ?: <span class="hljs-number">0</span> ) + <span class="hljs-number">1</span>;
+				<span class="hljs-keyword">return</span> wordStats;
+			}, {} );
+	}
+	
+}

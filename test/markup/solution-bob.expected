@@ -1,0 +1,39 @@
+<span class="hljs-comment">/**
+* Here is an example solution for the Bob exercise
+*/</span>
+<span class="hljs-keyword">component</span> {
+		
+	<span class="hljs-keyword">function</span> <span class="hljs-title function_">response</span>( heyBob ) {
+		heyBob = heyBob
+			.<span class="hljs-title function_ invoke__">trim</span>()
+			.<span class="hljs-title function_ invoke__">reReplaceNoCase</span>( <span class="hljs-string">&#x27;[^a-z?]&#x27;</span>, <span class="hljs-string">&#x27;&#x27;</span> );
+		
+		<span class="hljs-keyword">if</span>( !heyBob.<span class="hljs-title function_ invoke__">len</span>() ) {
+			<span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;Fine. Be that way!&#x27;</span>;
+		}
+		
+		<span class="hljs-keyword">if</span>( <span class="hljs-title function_ invoke__">isScreaming</span>( heyBob ) &amp;&amp; <span class="hljs-title function_ invoke__">isQuestion</span>( heyBob ) ) {
+			<span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;Calm down, I know what I<span class="hljs-char escape_">&#x27;&#x27;</span>m doing!&#x27;</span>;
+		}
+		
+		<span class="hljs-keyword">if</span>( <span class="hljs-title function_ invoke__">isScreaming</span>( heyBob ) ) {
+			<span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;Whoa, chill out!&#x27;</span>;
+		}
+		
+		<span class="hljs-keyword">if</span>( <span class="hljs-title function_ invoke__">isQuestion</span>( heyBob ) ) {
+			<span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;Sure.&#x27;</span>;
+		}
+		
+		<span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;Whatever.&#x27;</span>;
+		
+	}
+	
+	<span class="hljs-keyword">private</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">isScreaming</span>( heyBob ) {
+		<span class="hljs-keyword">return</span> heyBob.<span class="hljs-title function_ invoke__">reFindNoCase</span>( <span class="hljs-string">&#x27;[a-z]&#x27;</span> ) &amp;&amp; <span class="hljs-built_in">compare</span>( heyBob, heyBob.<span class="hljs-title function_ invoke__">uCase</span>() ) == <span class="hljs-number">0</span>;
+	}
+	
+	<span class="hljs-keyword">private</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">isQuestion</span>( heyBob ) {
+		<span class="hljs-keyword">return</span> heyBob.<span class="hljs-title function_ invoke__">right</span>( <span class="hljs-number">1</span> ) == <span class="hljs-string">&#x27;?&#x27;</span>;
+	}
+	
+}
