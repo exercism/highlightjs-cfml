@@ -1,6 +1,6 @@
 {
   "name": "@exercism/highlightjs-cfml",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "description": "CFML language support for Highlight.js",
   "author": "Exercism",
   "license": "MIT",
