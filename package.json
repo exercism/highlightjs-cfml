@@ -1,6 +1,6 @@
 {
   "name": "@exercism/highlightjs-cfml",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "CFML language support for Highlight.js",
   "author": "Exercism",
   "license": "MIT",
@@ -8,7 +8,13 @@
     "type": "git",
     "url": "git+https://github.com/exercism/highlightjs-cfml.git"
   },
-  "keywords": ["cfml", "coldfusion", "highlight.js", "highlightjs", "syntax"],
+  "keywords": [
+    "cfml",
+    "coldfusion",
+    "highlight.js",
+    "highlightjs",
+    "syntax"
+  ],
   "scripts": {
     "prepare": "bun build --minify src/cfml.ts --outdir src",
     "test": "bun test",
